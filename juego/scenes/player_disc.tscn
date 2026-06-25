@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://w4hh4wetqsy8"]
+
+[ext_resource type="Texture2D" uid="uid://bbvwadpjmgm3p" path="res://assets/sprites/blackteam_pieces.png" id="1_kc82m"]
+[ext_resource type="Script" uid="uid://d3yhet6vgojru" path="res://scripts/player_disc.gd" id="1_sh1co"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sh1co"]
+radius = 162.11107
+
+[node name="PlayerDisc" type="RigidBody2D" unique_id=2054111128]
+gravity_scale = 0.0
+linear_damp_mode = 1
+linear_damp = 0.8
+script = ExtResource("1_sh1co")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=624160175]
+z_index = 1
+scale = Vector2(0.16, 0.16)
+shape = SubResource("CircleShape2D_sh1co")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1271544646]
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("1_kc82m")
