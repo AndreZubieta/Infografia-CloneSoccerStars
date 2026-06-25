@@ -3,11 +3,16 @@
 [ext_resource type="Script" uid="uid://d3yhet6vgojru" path="res://scripts/player_disc.gd" id="1_sh1co"]
 [ext_resource type="Texture2D" uid="uid://cbsleho7m0e6b" path="res://assets/sprites/red_team_chips.png" id="2_sh1co"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sh1co"]
+friction = 0.0
+bounce = 0.8
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_sh1co"]
 radius = 215.08371
 
 [node name="PlayerDisc" type="RigidBody2D" unique_id=2054111128]
 position = Vector2(779, 466)
+physics_material_override = SubResource("PhysicsMaterial_sh1co")
 gravity_scale = 0.0
 linear_damp_mode = 1
 linear_damp = 0.8

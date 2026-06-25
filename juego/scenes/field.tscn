@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://3qw36a4g78ag"]
+
+[ext_resource type="Texture2D" uid="uid://ckcmaqtb42ila" path="res://assets/sprites/fieldss.png" id="1_6pmjc"]
+
+[node name="Field" type="Node2D" unique_id=2030540186]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1377299054]
+position = Vector2(576.584, 324.08728)
+scale = Vector2(0.6884976, 0.6866892)
+texture = ExtResource("1_6pmjc")

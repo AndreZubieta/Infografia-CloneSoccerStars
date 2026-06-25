@@ -1,8 +1,83 @@
 [gd_scene format=3 uid="uid://buoq1bg7nqc3"]
 
-[ext_resource type="PackedScene" uid="uid://w4hh4wetqsy8" path="res://scenes/player_disc.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://de7r8wc5wuf5" path="res://scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://bu5r8gj2ca551" path="res://scenes/wall.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://3qw36a4g78ag" path="res://scenes/field.tscn" id="3_sugp2"]
 
 [node name="Main" type="Node2D" unique_id=902084774]
+script = ExtResource("1_0wfyh")
 
-[node name="PlayerDisc" parent="." unique_id=2054111128 instance=ExtResource("1_o5qli")]
-position = Vector2(576, 323)
+[node name="WallLU" parent="." unique_id=233541146 instance=ExtResource("2_0wfyh")]
+visible = false
+position = Vector2(141, 285)
+rotation = 3.1415927
+scale = Vector2(0.308, 0.419)
+
+[node name="GoalWallLeft" parent="." unique_id=1886963360 instance=ExtResource("2_0wfyh")]
+visible = false
+position = Vector2(75, 465)
+rotation = 3.1415927
+scale = Vector2(0.1, 0.419)
+
+[node name="GoalWallRight" parent="." unique_id=690099170 instance=ExtResource("2_0wfyh")]
+visible = false
+position = Vector2(1088, 465)
+rotation = 3.1415927
+scale = Vector2(0.1, 0.419)
+
+[node name="WallLD" parent="." unique_id=2037522922 instance=ExtResource("2_0wfyh")]
+visible = false
+position = Vector2(141, 643)
+rotation = 3.1415927
+scale = Vector2(0.308, 0.419)
+
+[node name="WallRD" parent="." unique_id=414150011 instance=ExtResource("2_0wfyh")]
+visible = false
+position = Vector2(1040.5, 643)
+rotation = 3.1415927
+scale = Vector2(0.308, 0.419)
+
+[node name="WallRU" parent="." unique_id=486974877 instance=ExtResource("2_0wfyh")]
+visible = false
+position = Vector2(1040.5, 285)
+rotation = 3.1415927
+scale = Vector2(0.308, 0.419)
+
+[node name="WallU" parent="." unique_id=434499044 instance=ExtResource("2_0wfyh")]
+visible = false
+position = Vector2(111, 120)
+rotation = 4.712389
+scale = Vector2(0.308, 2.098)
+
+[node name="WallD" parent="." unique_id=2004705449 instance=ExtResource("2_0wfyh")]
+visible = false
+position = Vector2(111, 648)
+rotation = 4.712389
+scale = Vector2(0.308, 2.098)
+
+[node name="GoalWallLD" parent="." unique_id=1526576705 instance=ExtResource("2_0wfyh")]
+visible = false
+position = Vector2(70, 465)
+rotation = 4.712389
+scale = Vector2(0.1, 0.141)
+
+[node name="GoalWallRD" parent="." unique_id=1793735696 instance=ExtResource("2_0wfyh")]
+visible = false
+position = Vector2(1020.4, 465)
+rotation = 4.712389
+scale = Vector2(0.1, 0.141)
+
+[node name="GoalWallLU" parent="." unique_id=180160152 instance=ExtResource("2_0wfyh")]
+visible = false
+position = Vector2(70, 286)
+rotation = 4.712389
+scale = Vector2(0.1, 0.141)
+
+[node name="GoalWallRU" parent="." unique_id=221401140 instance=ExtResource("2_0wfyh")]
+visible = false
+position = Vector2(1020.4, 286)
+rotation = 4.712389
+scale = Vector2(0.1, 0.141)
+
+[node name="Field" parent="." unique_id=2030540186 instance=ExtResource("3_sugp2")]
+z_index = -1
