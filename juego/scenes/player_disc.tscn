@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://w4hh4wetqsy8"]
 
 [ext_resource type="Script" uid="uid://d3yhet6vgojru" path="res://scripts/player_disc.gd" id="1_sh1co"]
+[ext_resource type="Texture2D" uid="uid://s4853v5ub04i" path="res://assets/sprites/black_team_chips.png" id="2_b5gmo"]
 [ext_resource type="Texture2D" uid="uid://cbsleho7m0e6b" path="res://assets/sprites/red_team_chips.png" id="2_sh1co"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sh1co"]
 friction = 0.0
 bounce = 0.8
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2b8xy"]
+load_path = "res://.godot/imported/red_team_chips.png-75ad1072ba5a7b50ba3ec4e1661e605e.ctex"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sh1co"]
 radius = 215.08371
@@ -17,6 +21,8 @@ gravity_scale = 0.0
 linear_damp_mode = 1
 linear_damp = 0.8
 script = ExtResource("1_sh1co")
+red_texture = SubResource("CompressedTexture2D_2b8xy")
+black_texture = ExtResource("2_b5gmo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=624160175]
 z_index = 1
