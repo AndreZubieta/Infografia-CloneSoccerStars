@@ -47,13 +47,15 @@ func _input(event):
 
 					var impulse = aim_start - aim_end
 					apply_impulse(impulse * impulse_strength)
+
 					disc_thrown.emit(disc_owner)
+					queue_redraw()
 
 func _draw():
 	if aiming:
 		var start_local = to_local(aim_start)
 		var mouse_local = to_local(get_global_mouse_position())
-		draw_line(Vector2.ZERO, mouse_local, Color.RED, 1)
+		draw_line(Vector2.ZERO, mouse_local, Color.RED, 3)
 
 func _process(delta):
 	if aiming:
