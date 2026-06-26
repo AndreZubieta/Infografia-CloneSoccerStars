@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://3qw36a4g78ag" path="res://scenes/field.tscn" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://d3t1vg3w181hv" path="res://scenes/ball.tscn" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://itibom6l0lmt" path="res://scripts/game_manager.gd" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://ya2u5pjbx4oq" path="res://scenes/game_ui.tscn" id="6_tefeu"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jyhfs"]
 friction = 0.0
@@ -95,3 +96,5 @@ physics_material_override = SubResource("PhysicsMaterial_jyhfs")
 
 [node name="GameManager" type="Node" parent="." unique_id=3946990]
 script = ExtResource("5_tbgi4")
+
+[node name="GameUI" parent="." unique_id=2105149869 instance=ExtResource("6_tefeu")]

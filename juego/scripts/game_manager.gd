@@ -1,5 +1,9 @@
 extends Node
 
+signal score_changed(player1_score: int, player2_score: int)
+signal timer_changed(time_left: float)
+signal turn_changed(player_name: String)
+
 enum Player {
 	PLAYER1,
 	PLAYER2
@@ -19,10 +23,14 @@ var win_score := 3
 func _ready():
 	timer = turn_time
 	field.goal_scored.connect(goal_scored)
-	print("Turno inicial: PLAYER1")
+	score_changed.emit(score_player1, score_player2)
+	timer_changed.emit(timer)
+	turn_changed.emit("P1")
 
 func _process(delta):
 	timer -= delta
+
+	timer_changed.emit(timer)
 
 	if timer <= 0:
 		switch_turn()
@@ -30,13 +38,12 @@ func _process(delta):
 func switch_turn():
 	if current_player == Player.PLAYER1:
 		current_player = Player.PLAYER2
-		print("Turno: PLAYER2")
+		turn_changed.emit("P2")
 	else:
 		current_player = Player.PLAYER1
-		print("Turno: PLAYER1")
-
+		turn_changed.emit("P1")
+	
 	timer = turn_time
-
 
 func goal_scored(scoring_player: String):
 	if scoring_player == "PLAYER1":
@@ -44,8 +51,7 @@ func goal_scored(scoring_player: String):
 	else:
 		score_player2 += 1
 
-	print("Score:", score_player1, "-", score_player2)
-
+	score_changed.emit(score_player1, score_player2)
 	check_win()
 	reset_positions()
 

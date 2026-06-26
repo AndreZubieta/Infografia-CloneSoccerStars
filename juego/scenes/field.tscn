@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://3qw36a4g78ag"]
 
-[ext_resource type="Texture2D" uid="uid://ckcmaqtb42ila" path="res://assets/sprites/fieldss.png" id="1_6pmjc"]
 [ext_resource type="Script" uid="uid://8e52eyhkwnq4" path="res://scripts/field.gd" id="1_ttalb"]
+[ext_resource type="Texture2D" uid="uid://cm3qd05aih142" path="res://assets/sprites/field.png" id="2_ttalb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6pmjc"]
 size = Vector2(54, 176)
@@ -15,7 +15,7 @@ script = ExtResource("1_ttalb")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1377299054]
 position = Vector2(576.584, 324.08728)
 scale = Vector2(0.6884976, 0.6866892)
-texture = ExtResource("1_6pmjc")
+texture = ExtResource("2_ttalb")
 
 [node name="GoalLeft" type="Node2D" parent="." unique_id=543745004]
 

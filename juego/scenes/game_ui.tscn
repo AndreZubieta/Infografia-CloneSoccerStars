@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://ya2u5pjbx4oq"]
+
+[ext_resource type="Script" uid="uid://54fwxqg1gsyv" path="res://scripts/game_ui.gd" id="1_yubou"]
+
+[node name="GameUI" type="CanvasLayer" unique_id=2105149869]
+script = ExtResource("1_yubou")
+
+[node name="HUD" type="Control" parent="." unique_id=1277320615]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Player1Score" type="Label" parent="HUD" unique_id=1506659889]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.287
+offset_left = 458.0
+offset_top = 11.0
+offset_right = 458.0
+offset_bottom = 41.52
+theme_override_font_sizes/font_size = 30
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player2Score" type="Label" parent="HUD" unique_id=1531057438]
+layout_mode = 0
+offset_left = 659.0
+offset_top = 11.0
+offset_right = 699.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 30
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Label" parent="HUD" unique_id=1929953663]
+layout_mode = 0
+offset_left = 556.0
+offset_top = 25.0
+offset_right = 596.0
+offset_bottom = 67.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CurrentTurn" type="Label" parent="HUD" unique_id=602199048]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 19.0
+offset_right = 76.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "P2"
+horizontal_alignment = 1
+vertical_alignment = 1
