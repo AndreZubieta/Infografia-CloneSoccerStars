@@ -14,8 +14,11 @@ var score_player1 := 0
 var score_player2 := 0
 var win_score := 3
 
+@onready var field = $"../Field"
+
 func _ready():
 	timer = turn_time
+	field.goal_scored.connect(goal_scored)
 	print("Turno inicial: PLAYER1")
 
 func _process(delta):
@@ -35,8 +38,8 @@ func switch_turn():
 	timer = turn_time
 
 
-func goal_scored(scoring_player: Player):
-	if scoring_player == Player.PLAYER1:
+func goal_scored(scoring_player: String):
+	if scoring_player == "PLAYER1":
 		score_player1 += 1
 	else:
 		score_player2 += 1
