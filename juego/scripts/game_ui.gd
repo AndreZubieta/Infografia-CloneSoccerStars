@@ -25,7 +25,7 @@ func _on_score_changed(p1, p2):
 
 
 func _on_timer_changed(time_left):
-	timer_label.text = str(ceil(time_left))
+	timer_label.text = "Time:\n" + str(ceil(time_left))
 
 func _on_turn_changed(player_name):
 	current_turn.text = player_name
