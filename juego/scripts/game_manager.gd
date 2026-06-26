@@ -30,21 +30,24 @@ func _ready():
 
 func _process(delta):
 	timer -= delta
-
 	timer_changed.emit(timer)
 
 	if timer <= 0:
 		switch_turn()
 
-func switch_turn():
-	if current_player == GameTypes.Player.PLAYER1:
-		current_player = GameTypes.Player.PLAYER2
-		turn_changed.emit("P2")
+func switch_turn(force_player = null):
+
+	if force_player != null:
+		current_player = force_player
 	else:
-		current_player = GameTypes.Player.PLAYER1
-		turn_changed.emit("P1")
+		if current_player == GameTypes.Player.PLAYER1:
+			current_player = GameTypes.Player.PLAYER2
+		else:
+			current_player = GameTypes.Player.PLAYER1
 
 	timer = turn_time
+	turn_changed.emit(_get_player_name(current_player))
+	timer_changed.emit(timer)
 
 func goal_scored(scoring_player: String):
 	if scoring_player == "PLAYER1":
@@ -66,10 +69,10 @@ func check_win():
 		get_tree().paused = true
 
 func _on_disc_thrown(disc_owner):
-	print("disc thrown")
-
-	if disc_owner == current_player:
-		switch_turn()
+	if disc_owner != current_player:
+		return
+	
+	switch_turn()
 
 func reset_positions():
 	print("Resetting 	positions...")
@@ -80,3 +83,10 @@ func _connect_discs():
 	for disc in get_tree().get_nodes_in_group("discs"):
 		print("connected to discs:", disc)
 		disc.disc_thrown.connect(_on_disc_thrown)
+
+func _get_player_name(player):
+	match player:
+		GameTypes.Player.PLAYER1:
+			return "P1"
+		GameTypes.Player.PLAYER2:
+			return "P2"
