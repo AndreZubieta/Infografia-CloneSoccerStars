@@ -14,13 +14,14 @@ load_path = "res://.godot/imported/red_team_chips.png-75ad1072ba5a7b50ba3ec4e166
 [sub_resource type="CircleShape2D" id="CircleShape2D_sh1co"]
 radius = 215.08371
 
-[node name="PlayerDisc" type="RigidBody2D" unique_id=2054111128]
+[node name="PlayerDisc" type="RigidBody2D" unique_id=2054111128 groups=["discs"]]
 position = Vector2(779, 466)
 physics_material_override = SubResource("PhysicsMaterial_sh1co")
 gravity_scale = 0.0
 linear_damp_mode = 1
 linear_damp = 1.5
 script = ExtResource("1_sh1co")
+impulse_strength = null
 red_texture = SubResource("CompressedTexture2D_2b8xy")
 black_texture = ExtResource("2_b5gmo")
 

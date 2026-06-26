@@ -1,5 +1,7 @@
 extends RigidBody2D
 
+signal disc_thrown(disc_owner: GameTypes.Player)
+
 var dragging = false
 var drag_start = Vector2.ZERO
 
@@ -14,16 +16,17 @@ var aim_end = Vector2.ZERO
 
 @onready var sprite = $Sprite2D
 
-var team = ""
+var disc_owner: GameTypes.Player
 
-func set_team(team_name: String):
-	team = team_name
+func set_disc_owner(player: GameTypes.Player):
+	disc_owner = player
 
-	if team == "red":
+	if disc_owner == GameTypes.Player.PLAYER1:
 		sprite.texture = red_texture
-
-	elif team == "black":
+	elif disc_owner == GameTypes.Player.PLAYER2:
 		sprite.texture = black_texture
+
+	add_to_group("discs")
 
 func _input(event):
 	if event is InputEventMouseButton:
@@ -32,7 +35,7 @@ func _input(event):
 			if event.pressed:
 				var mouse_pos = get_global_mouse_position()
 
-				if global_position.distance_to(mouse_pos) < 50:
+				if global_position.distance_to(mouse_pos) < 30:
 					aiming = true
 					aim_start = mouse_pos
 
@@ -44,6 +47,7 @@ func _input(event):
 
 					var impulse = aim_start - aim_end
 					apply_impulse(impulse * impulse_strength)
+					disc_thrown.emit(disc_owner)
 
 func _draw():
 	if aiming:

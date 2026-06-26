@@ -15,6 +15,10 @@ run/main_scene="uid://buoq1bg7nqc3"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameTypes="*uid://26a357iyxwss"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
