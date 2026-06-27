@@ -8,6 +8,7 @@ const PLAYER2 := "PLAYER2"
 @onready var goal_left_area: Area2D = $GoalLeft/Area2D
 @onready var goal_right_area: Area2D = $GoalRight/Area2D
 
+
 func _ready():
 	goal_left_area.body_entered.connect(_on_goal_left_body_entered)
 	goal_right_area.body_entered.connect(_on_goal_right_body_entered)

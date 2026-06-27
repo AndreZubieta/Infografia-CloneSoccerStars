@@ -3,6 +3,7 @@ extends Node
 signal score_changed(player1_score: int, player2_score: int)
 signal timer_changed(time_left: float)
 signal turn_changed(player_name: String)
+signal goal_event(scoring_player: String, next_player: GameTypes.Player)
 
 var current_player = GameTypes.Player.PLAYER1
 
@@ -50,14 +51,16 @@ func switch_turn(force_player = null):
 	timer_changed.emit(timer)
 
 func goal_scored(scoring_player: String):
+
 	if scoring_player == "PLAYER1":
 		score_player1 += 1
+		goal_event.emit(scoring_player, GameTypes.Player.PLAYER2)
 	else:
 		score_player2 += 1
+		goal_event.emit(scoring_player, GameTypes.Player.PLAYER1)
 
 	score_changed.emit(score_player1, score_player2)
 	check_win()
-	reset_positions()
 
 func check_win():
 	if score_player1 >= win_score:
